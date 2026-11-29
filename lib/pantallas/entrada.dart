@@ -10,6 +10,7 @@ import '../servicios/portal_cliente.dart';
 import 'cliente/piezas_cliente.dart';
 import 'cliente/principal_cliente.dart';
 import 'cuenta.dart';
+import 'recuperar.dart';
 import '../tienda.dart';
 import '../widgets.dart';
 import 'principal.dart';
@@ -91,26 +92,8 @@ class _PantallaEntradaState extends State<PantallaEntrada> {
         if (mounted) _irAPrincipal();
       });
 
-  void _olvideClave() => hojaInferior<void>(
-        context,
-        (ctx) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('¿Olvidaste tu contraseña?', style: estiloDisplay(tamano: 16)),
-            const SizedBox(height: 8),
-            Text(
-              'Si tu cuenta es de Google, entra con "Continuar con Google" y crea una '
-              'contraseña nueva en Ajustes → Nube → Contraseña.\n\n'
-              'Si la creaste con correo, pide al administrador de Claqueta que la '
-              'restablezca. Pronto llegará un enlace de recuperación a tu correo.',
-              style: estiloSuave(tamano: 14),
-            ),
-            const SizedBox(height: 16),
-            BotonClaqueta('Entendido', () => Navigator.pop(ctx)),
-          ],
-        ),
-      );
+  /// Envía el enlace para crear una contraseña nueva (ver recuperar.dart).
+  void _olvideClave() => hojaRecuperar(context, correoInicial: _correo.text.trim());
 
   // ---------- Cliente ----------
   Future<void> _entrarComoCliente() => _intentar(() async {

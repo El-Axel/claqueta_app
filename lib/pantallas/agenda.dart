@@ -6,6 +6,7 @@ import '../util.dart';
 import '../widgets.dart';
 import '../estilo.dart';
 import 'agendar_trabajo.dart';
+import 'calendario.dart';
 import 'detalle_trabajo.dart';
 
 // Agenda: tira semanal con puntos y, debajo, la línea de tiempo del día
@@ -55,6 +56,11 @@ class _PestanaAgendaState extends State<PestanaAgenda> {
                   child: Encabezado('Agenda',
                       subtitulo: '${mesesLargos[mitad.month - 1]} ${mitad.year}'),
                 ),
+                // Mes completo (para ver trabajos a meses de distancia).
+                BotonCirculo(Icons.calendar_month_outlined,
+                    () => ir(context, PantallaCalendario(fechaInicial: seleccionado)),
+                    tamano: 40),
+                const SizedBox(width: 8),
                 BotonCirculo(Icons.chevron_left, () => setState(() => semana--), tamano: 40),
                 const SizedBox(width: 8),
                 BotonCirculo(Icons.chevron_right, () => setState(() => semana++), tamano: 40),

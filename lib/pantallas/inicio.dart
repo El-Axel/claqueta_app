@@ -8,6 +8,7 @@ import '../widgets.dart';
 import 'principal.dart';
 import '../estilo.dart';
 import 'ajustes.dart';
+import 'calendario.dart';
 import 'catalogo.dart';
 import 'nueva_cotizacion.dart';
 import 'detalle_cotizacion.dart';
@@ -208,11 +209,21 @@ class PestanaInicio extends StatelessWidget {
                     fecha: lunes.add(Duration(days: i)),
                     esHoy: lunes.add(Duration(days: i)) == hoy,
                     conTrabajo: diasConTrabajo.contains(lunes.add(Duration(days: i))),
-                    alTocar: () => pestana.value = 2,
+                    // Abre el mes completo con ese día elegido.
+                    alTocar: () => ir(context,
+                        PantallaCalendario(fechaInicial: lunes.add(Duration(days: i)))),
                   ),
               ],
             ),
-            const SizedBox(height: 22),
+            Center(
+              child: TextButton.icon(
+                onPressed: () => ir(context, const PantallaCalendario()),
+                icon: const Icon(Icons.calendar_month_outlined, size: 18, color: Paleta.arena),
+                label: const Text('Ver calendario completo',
+                    style: TextStyle(color: Paleta.arena, fontWeight: FontWeight.w700)),
+              ),
+            ),
+            const SizedBox(height: 10),
 
             // ---- Próximo rodaje ----
             if (siguiente == null)
