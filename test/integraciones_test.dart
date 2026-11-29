@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:claqueta/modelos.dart';
+import 'package:claqueta/pantallas/calendario.dart' show diasDeCuadricula;
+import 'package:claqueta/pantallas/recuperar.dart';
 import 'package:claqueta/servicios/captcha.dart';
 import 'package:claqueta/servicios/correo_html.dart';
 import 'package:claqueta/servicios/google_api.dart';
@@ -144,6 +146,29 @@ void main() {
         contains('Ya existe una cuenta'));
     expect(mensajeAuth(const AuthException('Password should be at least 6 characters', code: 'weak_password')),
         contains('6 caracteres'));
+  });
+
+  test('La web reconoce el enlace de recuperar contraseña', () {
+    expect(
+        leerEnlaceRecuperacion(Uri.parse(
+            'https://claqueta-alexpino.netlify.app/#access_token=abc&expires_in=3600&refresh_token=x&token_type=bearer&type=recovery')),
+        EnlaceRecuperacion.recuperar);
+    expect(
+        leerEnlaceRecuperacion(Uri.parse(
+            'https://claqueta-alexpino.netlify.app/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired')),
+        EnlaceRecuperacion.vencido);
+    expect(leerEnlaceRecuperacion(Uri.parse('https://claqueta-alexpino.netlify.app/')), isNull);
+    expect(leerEnlaceRecuperacion(Uri.parse('https://claqueta-alexpino.netlify.app/#/')), isNull);
+  });
+
+  test('El calendario del mes arranca en lunes y muestra 6 semanas completas', () {
+    final dias = diasDeCuadricula(DateTime(2026, 12));
+    expect(dias.length, 42);
+    expect(dias.first, DateTime(2026, 11, 30)); // lunes antes del 1 de diciembre
+    expect(dias.first.weekday, DateTime.monday);
+    expect(dias.contains(DateTime(2026, 12, 31)), isTrue);
+    // Febrero de 2027 empieza en lunes: el 1 es la primera celda.
+    expect(diasDeCuadricula(DateTime(2027, 2)).first, DateTime(2027, 2, 1));
   });
 
   test('Solo se piden los permisos mínimos de Google', () {

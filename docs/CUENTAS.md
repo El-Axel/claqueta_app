@@ -68,8 +68,29 @@ La app recuerda **qué cuenta es dueña de los datos del teléfono**. Si entra o
 cuenta, primero vacía el teléfono (sin tocar la nube) y luego trae los datos de la
 cuenta nueva. Así los datos de una persona nunca se suben a la cuenta de otra.
 
-## Pendiente
+## Recuperar la contraseña
 
-- "¿Olvidaste tu contraseña?": necesita un servidor de correo propio (SMTP) para
-  enviar el enlace de recuperación. Mientras tanto, el dueño del proyecto puede
-  cambiarla desde Supabase → Authentication → Users.
+1. En la entrada → **¿Olvidaste tu contraseña?** → escribir el correo → **Enviar enlace**
+   (pasa por el CAPTCHA, para que no lo usen bots).
+2. Llega un correo de Claqueta con un enlace (vale **1 hora** y **una sola vez**).
+3. El enlace abre la web `https://claqueta-alexpino.netlify.app` en la página
+   **"Crea tu contraseña nueva"** (funciona en el celular o en el computador).
+4. Se guarda la contraseña y se vuelve a la app a entrar con ella.
+
+Si el enlace venció o ya se usó, la web lo dice y explica cómo pedir otro. Por
+seguridad, la app responde igual exista o no la cuenta (no revela qué correos
+están registrados).
+
+**Por qué el enlace sirve en otro dispositivo:** la app usa el flujo *implícito*
+de Supabase: la sesión temporal de recuperación viaja dentro del enlace. Con el
+flujo PKCE solo funcionaría en el mismo navegador que pidió el correo.
+
+### Configuración en Supabase (una vez)
+- **Authentication → URL Configuration:** *Site URL* =
+  `https://claqueta-alexpino.netlify.app` y en *Redirect URLs* agregar
+  `https://claqueta-alexpino.netlify.app/**`.
+- **Authentication → Emails → SMTP Settings** (para que el correo llegue a
+  cualquier persona, no solo a los miembros del proyecto): Gmail con una
+  *contraseña de aplicación* — host `smtp.gmail.com`, puerto `465`, usuario y
+  remitente = el Gmail, nombre `Claqueta`. La contraseña de aplicación se pega
+  solo en Supabase.

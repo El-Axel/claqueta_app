@@ -29,6 +29,10 @@ import 'google_api.dart';
 // ---------------------------------------------------------------
 
 const String _url = String.fromEnvironment('SUPABASE_URL');
+
+/// Página web de Claqueta: ahí abre el enlace de "crear contraseña nueva".
+/// Debe estar en Supabase → Authentication → URL Configuration.
+const String sitioWeb = 'https://claqueta-alexpino.netlify.app/';
 const String _anonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
 final ServicioNube servicioNube = ServicioNube();
@@ -76,18 +80,28 @@ class ServicioNube extends ChangeNotifier {
   Timer? _revision;
 
   /// Se llama una vez al abrir la app.
-  Future<void> iniciar() async {
+  /// [revisar] = false en la página de "crear contraseña nueva": esa
+  /// sesión es solo para cambiar la contraseña, no para leer la bandeja.
+  Future<void> iniciar({bool revisar = true}) async {
     if (!configurada || _iniciado) return;
     // Clave pública del proyecto (anon o "publishable"): segura en la app
     // porque la protege la seguridad por fila (RLS).
-    await Supabase.initialize(url: _url, publishableKey: _anonKey);
+    // Flujo "implícito": el enlace de recuperación de contraseña trae la
+    // sesión en el propio enlace, así funciona aunque se pida desde el
+    // celular y se abra en el computador (con PKCE solo serviría en el
+    // mismo navegador que lo pidió).
+    await Supabase.initialize(
+      url: _url,
+      publishableKey: _anonKey,
+      authOptions: const FlutterAuthClientOptions(authFlowType: AuthFlowType.implicit),
+    );
     _iniciado = true;
     // Cada cambio en la tienda programa una subida, y cada novedad se
     // publica para el cliente.
     tienda.alGuardar = _programarSubida;
     tienda.alNovedad = (c, tipo, texto) => publicarNovedad(c, tipo, texto).catchError((_) {});
     _cambiar(conectada ? EstadoNube.alDia : EstadoNube.desconectado);
-    if (conectada) _empezarRevision();
+    if (conectada && revisar) _empezarRevision();
   }
 
   /// Revisa la bandeja ahora y luego cada minuto.
@@ -222,6 +236,36 @@ class ServicioNube extends ChangeNotifier {
     } on AuthException catch (e) {
       throw Exception(mensajeAuth(e));
     }
+  }
+
+  /// Envía el correo con el enlace para crear una contraseña nueva.
+  /// Por seguridad, Supabase responde igual exista o no la cuenta (así no
+  /// se puede averiguar qué correos están registrados).
+  Future<void> enviarRecuperacion(String correo) async {
+    if (!configurada) throw Exception('La nube no está configurada en esta versión');
+    await iniciar();
+    try {
+      await _db.auth.resetPasswordForEmail(
+        correo.trim(),
+        redirectTo: sitioWeb,
+        captchaToken: await tokenCaptcha(),
+      );
+    } on AuthException catch (e) {
+      throw Exception(mensajeAuth(e));
+    }
+  }
+
+  /// Guarda la contraseña nueva (con la sesión que trae el enlace del
+  /// correo) y cierra esa sesión: la persona vuelve a entrar en la app.
+  Future<void> guardarClaveNueva(String clave) async {
+    final u = _db.auth.currentUser;
+    if (u == null) throw Exception('El enlace ya no es válido. Pide uno nuevo.');
+    try {
+      await _db.auth.updateUser(UserAttributes(password: clave));
+    } on AuthException catch (e) {
+      throw Exception(mensajeAuth(e));
+    }
+    await _db.auth.signOut(scope: SignOutScope.local);
   }
 
   /// Nombre con el que se creó la cuenta (si lo hay).
@@ -445,6 +489,9 @@ String mensajeAuth(AuthException e) {
   }
   if (c == 'email_address_invalid' || m.contains('invalid format')) {
     return 'Ese correo no es válido';
+  }
+  if (c == 'same_password' || m.contains('different from the old')) {
+    return 'La contraseña nueva debe ser distinta a la anterior';
   }
   if (c == 'over_email_send_rate_limit' || c == 'over_request_rate_limit') {
     return 'Demasiados intentos seguidos. Espera unos minutos';
