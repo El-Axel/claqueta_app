@@ -18,3 +18,8 @@ key.properties
 
 # ID de cliente de Google (local, se pasa con --dart-define-from-file)
 dart_defines.json
+
+# Claves de firma de Android (nunca al repositorio)
+*.jks
+*.keystore
+android/key.properties

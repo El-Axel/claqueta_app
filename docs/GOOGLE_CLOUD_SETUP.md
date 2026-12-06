@@ -12,7 +12,7 @@ Google Calendar API **ya están habilitadas**. Faltan los pasos 1 a 3.
 
 | Dato | Valor |
 |---|---|
-| Nombre del paquete | `com.example.claqueta` |
+| Nombre del paquete | `co.alexpino.claqueta` |
 | SHA-1 (clave de depuración de este PC) | `C0:B6:BB:86:F4:AE:A6:BD:65:E6:40:D8:C9:7F:0F:5E:74:F8:B3:EC` |
 
 > La SHA-1 identifica la firma del APK. La APK de depuración y la de `flutter build apk`
@@ -36,7 +36,7 @@ Google Calendar API **ya están habilitadas**. Faltan los pasos 1 a 3.
 
 - Tipo: **Android**
 - Nombre: `Claqueta Android`
-- Nombre del paquete: `com.example.claqueta`
+- Nombre del paquete: `co.alexpino.claqueta`
 - Huella SHA-1: la de la tabla de arriba.
 
 Este cliente no tiene secreto. No hay que copiar nada de él: Google lo reconoce por el
@@ -87,3 +87,13 @@ los mismos pasos pero no se envía nada; las pantallas lo dicen.
   paquete y la SHA-1 del paso 2 sean exactos y que tu correo esté en usuarios de prueba.
 - *"Calendar respondió 403"*: la API no está habilitada o falta el permiso en el paso 1.3.
 - Los cambios en Google Cloud pueden tardar unos minutos en aplicarse.
+
+## APK de release (desde la versión 1.1.0)
+
+La APK de release se firma con una clave propia, así que tiene **otra huella SHA-1** que la de
+depuración. En *Google Auth Platform → Clientes* hay dos clientes de Android:
+
+| Cliente | Paquete | Huella SHA-1 | Para qué |
+|---|---|---|---|
+| Original | `com.example.claqueta` | la de depuración | Versiones 1.0.x (no borrar mientras alguien las use) |
+| Claqueta release | `co.alexpino.claqueta` | `C7:76:33:8D:56:E3:47:65:55:66:05:EC:48:77:37:20:20:F1:EC:83` | Versión 1.1.0 en adelante |

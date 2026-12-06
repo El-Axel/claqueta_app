@@ -45,7 +45,8 @@ y tiene este formato (pon tus valores; aquí van vacíos a propósito):
 {
   "GOOGLE_WEB_CLIENT_ID": "",
   "SUPABASE_URL": "",
-  "SUPABASE_ANON_KEY": ""
+  "SUPABASE_ANON_KEY": "",
+  "TURNSTILE_SITE_KEY": ""
 }
 ```
 
@@ -54,6 +55,7 @@ y tiene este formato (pon tus valores; aquí van vacíos a propósito):
 | `GOOGLE_WEB_CLIENT_ID` | ID de cliente OAuth "web" de Google (público; **no** se usa Client Secret) | [docs/GOOGLE_CLOUD_SETUP.md](docs/GOOGLE_CLOUD_SETUP.md) |
 | `SUPABASE_URL` | Dirección del proyecto de Supabase | [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) |
 | `SUPABASE_ANON_KEY` | Clave pública *anon/publishable* (la protege RLS). **Nunca** la `service_role` | [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) |
+| `TURNSTILE_SITE_KEY` | Clave pública del CAPTCHA (Cloudflare Turnstile). La secreta va solo en Supabase | [docs/SEGURIDAD.md](docs/SEGURIDAD.md) |
 
 Qué pasa si falta alguna clave:
 
@@ -61,9 +63,28 @@ Qué pasa si falta alguna clave:
   se ven los pasos pero no se envía correo ni se crea el evento, y la pantalla lo dice.
 - Sin las claves de Supabase: no hay nube ni portal del cliente; la app funciona solo en el
   teléfono.
+- Sin `TURNSTILE_SITE_KEY`: la app no envía CAPTCHA; si el CAPTCHA está activo en Supabase, no podrá iniciar sesión.
 - Mapa y clima no necesitan clave.
 
-APK para entregar: `flutter build apk --dart-define-from-file=dart_defines.json`.
+### APK de release firmada
+
+Paquete: `co.alexpino.claqueta` · versión en `pubspec.yaml` (`1.1.0+8`: versión visible + número de compilación).
+
+1. **Una sola vez**, crear la clave de firma: `.\tool\crear_firma.ps1`. Pide la contraseña en la
+   terminal, guarda la clave en `%USERPROFILE%\.claqueta\claqueta-release.jks` (fuera del
+   repositorio) y escribe `android/key.properties` (ignorado por git).
+2. Compilar: `flutter build apk --release --dart-define-from-file=dart_defines.json`
+   → `build/app/outputs/flutter-apk/app-release.apk`.
+3. Verificar la firma: `apksigner verify --print-certs app-release.apk` debe mostrar
+   `CN=Alexander Pino Caro, O=Claqueta`.
+
+La huella SHA-1 de esa clave está registrada en Google Cloud (cliente OAuth de Android para
+`co.alexpino.claqueta`): sin ella, «Continuar con Google» no funciona en la APK firmada.
+Sin `key.properties` el proyecto compila igual, pero firma con la clave de depuración y Gradle lo avisa.
+
+**Qué nunca va al repositorio:** `dart_defines.json` (claves públicas de Google, Supabase y Turnstile),
+`android/key.properties`, cualquier `.jks` / `.keystore`. Las claves secretas (Supabase `service_role`,
+secreto de Turnstile, contraseña de aplicación de Gmail) solo viven en los paneles de cada servicio.
 
 ## Guías
 

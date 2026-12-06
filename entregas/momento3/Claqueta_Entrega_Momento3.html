@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Claqueta · Entrega Momento 3</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm 17mm;
+    @bottom-center { content: "Claqueta · Entrega Momento 3 · Página " counter(page); font: 8pt Arial, sans-serif; color: #444; } }
+  @page horizontal { size: A4 landscape; margin: 14mm 14mm 16mm 14mm;
+    @bottom-center { content: "Claqueta · Entrega Momento 3 · Página " counter(page); font: 8pt Arial, sans-serif; color: #444; } }
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; color: #1d1d1d; line-height: 1.42; margin: 0; }
+  h1 { color: #26408b; font-size: 17pt; margin: 0 0 10px; }
+  h2 { color: #26408b; font-size: 14.5pt; margin: 0 0 10px; }
+  h3 { color: #1d1d1d; font-size: 11pt; margin: 16px 0 6px; }
+  p { margin: 0 0 8px; }
+  a { color: #1b4fd6; }
+  .pagina { page-break-after: always; }
+  .pagina:last-child { page-break-after: auto; }
+  .horizontal { page: horizontal; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 12px; font-size: 9pt; }
+  th, td { border: 1px solid #c9cfdc; padding: 6px 8px; vertical-align: top; text-align: left; }
+  thead th { background: #26408b; color: #fff; font-weight: bold; }
+  td.k { background: #eef2fa; font-weight: bold; width: 22%; }
+  tr { page-break-inside: avoid; }
+  .nota { background: #f4f6fb; border: 1px solid #d6dcea; padding: 9px 12px; font-size: 9pt; margin: 8px 0 12px; }
+  .peq { font-size: 8.5pt; color: #555; }
+  ul { margin: 0 0 8px 0; padding-left: 18px; } li { margin: 0 0 3px; }
+  .estado { font-weight: bold; white-space: nowrap; }
+  .ok { color: #1f7a4d; } .par { color: #a35d00; } .no { color: #9b2c2c; } .pend { color: #5a5a5a; }
+  /* Portada */
+  .portada { text-align: center; padding-top: 55mm; }
+  .portada .eyebrow { color: #26408b; font-weight: bold; letter-spacing: .5px; font-size: 12pt; }
+  .portada .titulo { font-size: 34pt; font-weight: bold; margin: 24px 0 8px; }
+  .portada .sub { font-size: 13pt; color: #333; margin-bottom: 30px; }
+  .portada .que { font-size: 11pt; margin-bottom: 34px; }
+  .portada table { width: 80%; margin: 0 auto; font-size: 10pt; text-align: left; }
+  /* Capturas */
+  .capturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 16px; }
+  .capturas figure { margin: 0; page-break-inside: avoid; }
+  .capturas img { height: 108mm; width: auto; max-width: 100%; border: 1px solid #c9cfdc; border-radius: 6px; display: block; margin: 0 auto; }
+  .capturas figcaption { text-align: center; }
+  .compacto table { font-size: 8.4pt; } .compacto th, .compacto td { padding: 4px 7px; } .compacto p { font-size: 9.5pt; }
+  .capturas figcaption { font-size: 8.5pt; color: #333; margin-top: 3px; line-height: 1.3; }
+  .capturas figcaption b { color: #26408b; }
+  .svgflujo { width: 100%; }
+  /* Edge/Chrome no cambian el ancho de maquetación con una hoja horizontal:
+     el flujo se gira 90° dentro de la hoja vertical. */
+  .rot { width: 255mm; transform-origin: top left; transform: translate(176mm, 0) rotate(90deg); }
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<section class="pagina portada">
+  <div class="eyebrow">ENTREGA MOMENTO 3</div>
+  <div class="titulo">Claqueta</div>
+  <div class="sub">Tu producción, en orden.</div>
+  <div class="peq" style="margin:-22px 0 28px">Cotizador, agenda y cuentas para realizadores audiovisuales</div>
+  <div class="que">Cierre del proceso de desarrollo: documentación final, MVP, pruebas y futuras etapas</div>
+  <table>
+    <thead><tr><th>Dato</th><th>Detalle</th></tr></thead>
+    <tr><td class="k">Curso</td><td>Proceso Apps</td></tr>
+    <tr><td class="k">Momento evaluativo</td><td>Momento 3: cierre del proceso de desarrollo de la app</td></tr>
+    <tr><td class="k">Estudiante</td><td>Alexander Pino Caro</td></tr>
+    <tr><td class="k">Docente</td><td>Jhon Edwin Monsalve</td></tr>
+    <tr><td class="k">Fecha</td><td>05/12/2026</td></tr>
+    <tr><td class="k">Versión de la app</td><td>1.1.0 (APK release firmada, paquete co.alexpino.claqueta) · web del cliente</td></tr>
+    <tr><td class="k">Prototipo en Figma</td><td><a href="https://www.figma.com/design/o8J5PhOzm38LSu7zS7uSqe/App-Claqueta?node-id=1-82">figma.com/design/o8J5PhOzm38LSu7zS7uSqe/App-Claqueta</a></td></tr>
+    <tr><td class="k">Repositorio</td><td><a href="https://github.com/El-Axel/claqueta_app">github.com/El-Axel/claqueta_app</a></td></tr>
+    <tr><td class="k">Descargar la APK</td><td><a href="https://github.com/El-Axel/claqueta_app/releases/latest">github.com/El-Axel/claqueta_app/releases/latest</a></td></tr>
+    <tr><td class="k">Web del cliente</td><td><a href="https://claqueta-alexpino.netlify.app">claqueta-alexpino.netlify.app</a></td></tr>
+  </table>
+</section>
+
+<!-- ============ 0. RESUMEN ============ -->
+<section class="pagina compacto">
+  <h1>0. Qué cambió desde el Momento 2</h1>
+  <p>En el Momento 2 Claqueta era un prototipo de alta fidelidad en Figma (19 pantallas) y una app Flutter con datos locales,
+  donde Google, el clima y el calendario estaban simulados. Al cierre, la app funciona con servicios reales y ya se instaló y usó fuera del equipo del autor (en otro celular y con una cuenta nueva: pruebas P16 y P18). Falta validarla con realizadores reales, que es la primera tarea del roadmap (sección 7).</p>
+  <table>
+    <thead><tr><th style="width:26%">Tema</th><th style="width:37%">Momento 2</th><th>Estado final (Momento 3)</th></tr></thead>
+    <tr><td class="k">Acceso</td><td>Inicio de sesión con Google (simulado)</td><td>Cuenta propia con correo y contraseña, recuperación por correo y CAPTCHA. Google queda como conexión opcional para Gmail y Calendar.</td></tr>
+    <tr><td class="k">Datos</td><td>Solo en el teléfono</td><td>En el teléfono y en la nube (Supabase / PostgreSQL con seguridad por fila): se recuperan al reinstalar o cambiar de equipo.</td></tr>
+    <tr><td class="k">Cliente</td><td>Actor externo, sin acceso (quedaba «para después»)</td><td>Portal del cliente en la web y en la app: entra con un código de invitación, acepta cotizaciones, pide cambios y nuevas cotizaciones, ve sus rodajes y novedades.</td></tr>
+    <tr><td class="k">Integraciones</td><td>Simuladas</td><td>Reales: Gmail (correo con la marca y PDF adjunto), Google Calendar, mapa y búsqueda de lugares (OpenStreetMap) y clima a 16 días (Open-Meteo).</td></tr>
+    <tr><td class="k">Distribución</td><td>Solo en el emulador</td><td>APK release firmada con clave propia publicada en GitHub (versión 1.1.0; seis versiones publicadas) e instalada en un celular real; web publicada en Netlify.</td></tr>
+    <tr><td class="k">Calidad</td><td>Sin pruebas</td><td>24 pruebas automáticas que pasan, un recorrido automático de 188 toques sin errores y pruebas manuales con cuentas reales (sección 6).</td></tr>
+  </table>
+
+  <h3>Inconsistencias de la entrega anterior, resueltas</h3>
+  <table>
+    <thead><tr><th style="width:36%">Inconsistencia</th><th>Cómo quedó</th></tr></thead>
+    <tr><td>El inventario decía «9 completas (75 %)» arriba y «10 completas (83 %)» abajo.</td><td>Hay una sola cifra, verificada contra la app y usada en todo el documento: <b>17 funcionalidades</b> (13 planeadas + 4 añadidas en el cierre), de las cuales <b>16 están completas y 1 es parcial</b>: F10, que funciona sin conexión pero aún no reintenta sola la subida al volver la señal (sección 5.2).</td></tr>
+    <tr><td>Figma tiene 19 pantallas y la app tenía 17.</td><td>Cómo se cuentan ahora: Figma tiene 19 pantallas; la app tiene <b>19 pantallas del realizador + 6 del portal del cliente = 25</b> (inventario, sección 4). No faltan pantallas: tres pasos del prototipo se volvieron hojas o partes de otra pantalla para ahorrar toques, y la app ganó pantallas que el prototipo no tenía (sección 3).</td></tr>
+    <tr><td>El Inicio se rediseñó con un estilo más limpio, pero las demás pantallas no.</td><td>El estilo nuevo (fondo petróleo con degradado, tarjetas de vidrio suave y un solo acento arena) se aplicó a <b>todas</b> las pantallas, incluido el portal del cliente. Las capturas de la sección 5 son de la versión final.</td></tr>
+    <tr><td>El inventario no reflejaba qué seguía simulado.</td><td>Ya no hay funciones simuladas en la versión publicada. Solo existe un <b>modo demostración</b> que se activa si la app se compila sin claves (para clase o pruebas), y la pantalla lo dice.</td></tr>
+  </table>
+
+</section>
+
+<!-- ============ 1. PLANEACIÓN ============ -->
+<section class="pagina">
+  <h1>1. Planeación de la utilidad (actualizada)</h1>
+  <table>
+    <tr><td class="k">Nombre</td><td><b>Claqueta</b>: cotizador, agenda y cuentas para realizadores audiovisuales. Eslogan: «Tu producción, en orden.» Ícono: isotipo de la marca del autor (blanco sobre teal en el celular, arena dentro de la app). Reemplazó el borrador «Tres franjas, tres pasos».</td></tr>
+    <tr><td class="k">Problema</td><td>Los realizadores audiovisuales independientes no tienen una forma ordenada de calcular cuánto cobrar, comunicar la cotización, agendar el proyecto y controlar lo que cada cliente debe o ya pagó. Resultado: cotizan «a ojo», cruzan fechas y pierden de vista los pagos pendientes. <i>El problema parte de la experiencia del autor y sigue pendiente de validar con 3 o 4 realizadores (es la primera tarea del roadmap).</i></td></tr>
+    <tr><td class="k">Usuarios</td><td><b>Principal:</b> realizador audiovisual independiente o pequeño equipo de producción que trabaja por proyecto.<br>
+      <b>Cliente (ahora usuario):</b> entra a su espacio con un código de invitación, sin crear cuenta. Desde ahí acepta o pide cambios a una cotización, solicita una nueva y ve sus rodajes, pagos y avisos.</td></tr>
+    <tr><td class="k">Situación de uso</td><td>Un cliente pide precio para un video. El realizador, desde el celular, arma la cotización con su catálogo y la envía por Gmail con el PDF. El cliente la acepta desde su espacio y el realizador agenda el rodaje (con mapa, clima y evento en Google Calendar). Por último registra los pagos hasta saldar.</td></tr>
+    <tr><td class="k">Objetivo</td><td>Que el realizador cotice con criterio, agende sin cruces y controle las cuentas de sus clientes desde un solo lugar, y que el cliente responda sin intermediarios.</td></tr>
+    <tr><td class="k">Funciones principales</td><td><ul>
+      <li><b>Clientes</b> con código de acceso propio y cuenta de lo cotizado y lo pagado.</li>
+      <li><b>Cotización a la carta</b>: servicios y paquetes del catálogo, cantidades, descuento, IVA 19 % opcional y total en vivo.</li>
+      <li><b>Estados y envío</b>: borrador → enviada → aceptada / rechazada. Envío por Gmail con PDF, WhatsApp o PDF compartido.</li>
+      <li><b>Agenda</b> semanal y <b>calendario mensual</b>, con detección de cruces, mapa, clima y plan B por lluvia.</li>
+      <li><b>Pagos y finanzas</b>: cobrado, por cobrar, aceptado, gráfica de 6 meses y tasa de aceptación.</li>
+      <li><b>Seguimiento</b>: aviso cuando una cotización enviada lleva días sin respuesta.</li>
+      <li><b>Portal del cliente</b> y <b>nube</b> con seguridad por fila.</li></ul></td></tr>
+    <tr><td class="k">MVP entregado</td><td>El camino completo «cotizar → enviar → aceptar → agendar → cobrar», con servicios reales (cuenta, nube, Gmail, Calendar, mapa y clima) y con el cliente dentro del flujo.<br>
+      <b>Queda para la siguiente etapa:</b> uso sin conexión con cola de pendientes, iOS, publicación en tiendas, pasarela de pagos y facturación electrónica (sección 7).</td></tr>
+  </table>
+  <div class="nota"><b>Cómo evolucionó.</b> En el Momento 1 la cotización se calculaba con horas × tarifa + equipos. En el Momento 2 pasó a un catálogo de servicios y paquetes. En el cierre, el cliente dejó de ser externo: tiene su propio espacio. Además, el acceso cambió de Google a una cuenta propia, porque mientras Google no verifique la app, en modo de prueba solo permite entrar a los correos autorizados uno por uno. El problema, el usuario principal y el objetivo no cambiaron.</div>
+</section>
+
+<!-- ============ 2. FLUJO (se inserta en horizontal desde flujo.html al armar el PDF) ============ -->
+<section class="pagina"><p style="color:#fff;font-size:1pt">@@PAGINA-FLUJO@@</p></section>
+
+<!-- ============ 3. FIGMA ============ -->
+<section class="pagina">
+  <h1>3. Prototipo en Figma y su relación con la app</h1>
+  <table>
+    <tr><td class="k">Enlace</td><td><a href="https://www.figma.com/design/o8J5PhOzm38LSu7zS7uSqe/App-Claqueta?node-id=1-82">https://www.figma.com/design/o8J5PhOzm38LSu7zS7uSqe/App-Claqueta?node-id=1-82</a> (cualquiera con el enlace puede ver). Página <b>Pantallas</b> → «01 · Entrada» → Presentar.</td></tr>
+    <tr><td class="k">Contenido</td><td>19 pantallas de 393 × 852 px con variables de color, espaciado y radios, y componentes (botón, chip, estado, campo, fila y barra de 5 pestañas). Tipografía Krona One + Figtree.</td></tr>
+    <tr><td class="k">Papel en el proceso</td><td>Figma fijó la estructura, la navegación y el sistema visual. La app conserva la paleta, las tipografías, la barra de 5 pestañas, los botones de 56 px y el acento único. Durante el desarrollo cambiaron algunas pantallas, como se ve abajo.</td></tr>
+  </table>
+  <h3>Diferencias entre el prototipo (19) y la app final</h3>
+  <table>
+    <thead><tr><th style="width:34%">Pantalla de Figma</th><th style="width:30%">En la app</th><th>Por qué</th></tr></thead>
+    <tr><td>05–07 Nueva cotización en 3 pasos</td><td>Una sola pantalla con total en vivo</td><td>En las pruebas, ir y volver entre pasos para cambiar una cantidad era lento. En una pantalla se ve el efecto de cada cambio en el total.</td></tr>
+    <tr><td>08 Cotización enviada</td><td>Aviso + estado «Enviada» en el detalle</td><td>Era una pantalla de transición sin decisiones. El detalle ya muestra el estado y el siguiente paso.</td></tr>
+    <tr><td>12 Clima y plan B</td><td>Dentro de Agendar trabajo y Detalle de trabajo</td><td>El clima se consulta al elegir la fecha, no en otra pantalla. El plan B propone fechas sin cruce y con poca lluvia.</td></tr>
+    <tr><td>18 Registrar pago</td><td>Hoja inferior en el detalle del trabajo</td><td>El pago se registra sobre el trabajo, que ya tiene el saldo a la vista. Así se ahorra una navegación.</td></tr>
+    <tr><td>02 Inicio de sesión con Google</td><td>Entrada con selector Realizador / Cliente, Crear cuenta y Recuperar contraseña</td><td>Google en modo de prueba no dejaba entrar a otras personas. La cuenta propia lo resolvió, y Google quedó para Gmail y Calendar.</td></tr>
+  </table>
+  <p><b>Pantallas nuevas que no estaban en Figma:</b> Calendario mensual, Envío (mensaje editable y PDF), Vista de PDF, Formulario de paquete, Detalle de trabajo (mapa, clima, pagos), Crear cuenta, Recuperar contraseña y Contraseña nueva (web), y el portal del cliente (inicio, cotizaciones, detalle, rodajes, solicitar y novedades).</p>
+  <p class="peq">Decisión de proceso: no se rehizo el Figma con cada cambio, porque el código ya era la referencia. Las decisiones de diseño posteriores al Momento 2 quedaron en <code>docs/DESIGN_SYSTEM.md</code> del repositorio.</p>
+</section>
+
+<!-- ============ 4. INVENTARIO ============ -->
+<section class="pagina">
+  <h1>4. Inventario de pantallas (app final)</h1>
+  <table>
+    <thead><tr><th style="width:4%">#</th><th style="width:19%">Pantalla</th><th style="width:27%">Objetivo</th><th style="width:27%">Muestra o captura</th><th>Acciones</th></tr></thead>
+    <tr><td>01</td><td><b>Entrada</b></td><td>Elegir rol y entrar.</td><td>Selector Realizador / Cliente; correo y contraseña; código de invitación.</td><td>Entrar · Continuar con Google · Crear cuenta · ¿Olvidaste tu contraseña?</td></tr>
+    <tr><td>02</td><td><b>Crear cuenta</b></td><td>Registrar al realizador.</td><td>Nombre o negocio, correo, contraseña.</td><td>Crear cuenta · Ir a entrar</td></tr>
+    <tr><td>03</td><td><b>Recuperar / contraseña nueva</b></td><td>Recuperar el acceso.</td><td>Correo; en la web, contraseña nueva y confirmación.</td><td>Enviar enlace · Guardar contraseña</td></tr>
+    <tr><td>04</td><td><b>Inicio</b></td><td>Resumir el día.</td><td>Semana, próximo rodaje con clima, progreso de cobro, avisos y solicitudes de clientes.</td><td>Ver calendario completo · Cotizar · Agendar · Catálogo · Clientes · Ajustes</td></tr>
+    <tr><td>05</td><td><b>Calendario</b></td><td>Ver el mes completo.</td><td>Mes con puntos por trabajo, trabajos del día.</td><td>Cambiar de mes · Hoy · Próximo rodaje · Agendar en este día</td></tr>
+    <tr><td>06</td><td><b>Cotizaciones</b></td><td>Consultar y filtrar.</td><td>Folio, cliente, proyecto, total y estado.</td><td>Nueva · Buscar · Filtrar por estado · Catálogo</td></tr>
+    <tr><td>07</td><td><b>Nueva cotización</b></td><td>Armar la cotización.</td><td>Cliente, proyecto, paquetes, servicios con cantidades, descuento, IVA, total en vivo.</td><td>Elegir cliente · Aplicar paquete · Sumar/restar · Ítem personalizado · Guardar</td></tr>
+    <tr><td>08</td><td><b>Detalle de cotización</b></td><td>Dar seguimiento.</td><td>Línea de estados, ítems, total, cliente.</td><td>Ver PDF y enviar · Editar · Duplicar · Cambiar estado · Agendar</td></tr>
+    <tr><td>09</td><td><b>Envío</b></td><td>Enviar al cliente.</td><td>Destinatario, asunto, total, PDF y mensaje editable.</td><td>Correo con PDF (Gmail) · WhatsApp · Copiar mensaje</td></tr>
+    <tr><td>10</td><td><b>Vista de PDF</b></td><td>Revisar el documento.</td><td>PDF con la marca.</td><td>Imprimir · Compartir</td></tr>
+    <tr><td>11</td><td><b>Agenda</b></td><td>Ver la semana.</td><td>Días con trabajos, línea de tiempo, cruces, clima.</td><td>Cambiar semana · Calendario · Agendar · Abrir trabajo</td></tr>
+    <tr><td>12</td><td><b>Agendar trabajo</b></td><td>Fijar fecha, hora y lugar.</td><td>Cotización, cliente, fecha, hora, lugar en el mapa, clima, plan B.</td><td>Buscar lugar cerca · Elegir plan B · Guardar (crea evento en Calendar)</td></tr>
+    <tr><td>13</td><td><b>Detalle de trabajo</b></td><td>Gestionar el rodaje.</td><td>Mapa, clima, plan B, pagos y saldo.</td><td>Cómo llegar · Reprogramar · Registrar pago · Cancelar · Abrir en Calendar</td></tr>
+    <tr><td>14</td><td><b>Finanzas</b></td><td>Entender el negocio.</td><td>Cobrado, por cobrar, aceptado, 6 meses, tasa de aceptación, mejores clientes.</td><td>Abrir cotización</td></tr>
+    <tr><td>15</td><td><b>Clientes</b></td><td>Encontrar clientes.</td><td>Nombre, correo, cotizaciones y valor.</td><td>Buscar · Nuevo cliente · Abrir</td></tr>
+    <tr><td>16</td><td><b>Detalle de cliente</b></td><td>Ver la cuenta del cliente.</td><td>Resumen, contacto, código de acceso, historial.</td><td>WhatsApp · Correo · Copiar / enviar / cambiar código · Nueva cotización · Editar</td></tr>
+    <tr><td>17</td><td><b>Formulario de cliente</b></td><td>Crear o editar.</td><td>Nombre, correo, teléfono, notas.</td><td>Guardar · Eliminar</td></tr>
+    <tr><td>18</td><td><b>Catálogo y paquetes</b></td><td>Mantener precios.</td><td>Servicios y paquetes con descuento.</td><td>Nuevo servicio · Nuevo paquete · PDF del catálogo</td></tr>
+    <tr><td>19</td><td><b>Ajustes</b></td><td>Configurar.</td><td>Cuenta, Google, integraciones, nube, zona, negocio, IVA, validez, copias.</td><td>Conectar Google · Contraseña · Guardar/traer de la nube · Ejemplos · Borrar · Cerrar sesión</td></tr>
+    <tr><td>20–25</td><td><b>Portal del cliente</b></td><td>Que el cliente responda sin intermediarios.</td><td>Inicio, cotizaciones y su detalle, rodajes y pagos, solicitar, novedades.</td><td>Aceptar · Pedir cambios · Solicitar cotización · Ver novedades</td></tr>
+  </table>
+  <p class="peq">Además existe una pantalla «Conectar con Google» que solo aparece en el modo demostración (compilación sin claves).</p>
+</section>
+
+<!-- ============ 5. MVP — CAPTURAS ============ -->
+<section class="pagina">
+  <h1>5. MVP final</h1>
+  <h3 style="margin-top:0">5.1 Capturas de la app (Android; tomadas con la 1.0.5, iguales en la 1.1.0)</h3>
+  <p class="peq"><b>Versión:</b> las capturas y las pruebas son de la versión 1.0.5. La versión final entregada es la <b>1.1.0</b>, que tiene las mismas pantallas y funciones: solo cambian la firma (clave de release propia en lugar de la de depuración), el identificador del paquete (<code>co.alexpino.claqueta</code>) y la corrección del desborde E14. Por el cambio de firma, para instalarla hay que desinstalar antes la 1.0.5; los datos vuelven de la nube al entrar. Tomadas en el emulador Android el 05/12/2026 con los datos de ejemplo de la app (clientes y precios ficticios). Permisos de Google y Ajustes salen de la compilación de demostración: por eso dicen «Modo demostración».</p>
+  <div class="capturas">
+    <figure><img src="img/01_entrada_realizador.jpg"><figcaption><b>Entrada · Realizador.</b> Correo, contraseña, Google y crear cuenta.</figcaption></figure>
+    <figure><img src="img/02_entrada_cliente.jpg"><figcaption><b>Entrada · Cliente.</b> Acceso con código de invitación.</figcaption></figure>
+    <figure><img src="img/03_crear_cuenta.jpg"><figcaption><b>Crear cuenta.</b> La contraseña se guarda cifrada en Supabase.</figcaption></figure>
+    <figure><img src="img/04_recuperar_contrasena.jpg"><figcaption><b>¿Olvidaste tu contraseña?</b> Enlace de recuperación por correo.</figcaption></figure>
+    <figure><img src="img/06_inicio.jpg"><figcaption><b>Inicio.</b> Semana, próximo rodaje con clima y cobro.</figcaption></figure>
+    <figure><img src="img/07_calendario_mes.jpg"><figcaption><b>Calendario completo.</b> Mes con trabajos marcados.</figcaption></figure>
+  </div>
+</section>
+<section class="pagina">
+  <div class="capturas">
+    <figure><img src="img/08_cotizaciones.jpg"><figcaption><b>Cotizaciones.</b> Filtros por estado y búsqueda.</figcaption></figure>
+    <figure><img src="img/17_nueva_cotizacion.jpg"><figcaption><b>Nueva cotización.</b> Paquetes y servicios con cantidades.</figcaption></figure>
+    <figure><img src="img/13_detalle_cotizacion.jpg"><figcaption><b>Detalle de cotización.</b> Línea de estados y total.</figcaption></figure>
+    <figure><img src="img/16_envio.jpg"><figcaption><b>Envío.</b> Mensaje editable y PDF por Gmail.</figcaption></figure>
+    <figure><img src="img/15_pdf_cotizacion.jpg"><figcaption><b>PDF de la cotización.</b> Con la marca.</figcaption></figure>
+    <figure><img src="img/09_agenda.jpg"><figcaption><b>Agenda.</b> Semana y próximos trabajos con clima.</figcaption></figure>
+  </div>
+</section>
+<section class="pagina">
+  <div class="capturas">
+    <figure><img src="img/18_permiso_ubicacion.jpg"><figcaption><b>Permiso de ubicación.</b> Solo aproximada, al agendar.</figcaption></figure>
+    <figure><img src="img/19_agendar_trabajo.jpg"><figcaption><b>Agendar trabajo.</b> Lugar, clima real y plan B.</figcaption></figure>
+    <figure><img src="img/14_detalle_trabajo.jpg"><figcaption><b>Detalle de trabajo.</b> Mapa, pronóstico y plan B.</figcaption></figure>
+    <figure><img src="img/10_finanzas.jpg"><figcaption><b>Finanzas.</b> Cobrado, por cobrar y 6 meses.</figcaption></figure>
+    <figure><img src="img/11_clientes.jpg"><figcaption><b>Clientes.</b> Búsqueda y valor por cliente.</figcaption></figure>
+    <figure><img src="img/12_detalle_cliente.jpg"><figcaption><b>Detalle de cliente.</b> Código de acceso al portal.</figcaption></figure>
+  </div>
+</section>
+<section class="pagina">
+  <div class="capturas">
+    <figure><img src="img/20_catalogo.jpg"><figcaption><b>Catálogo.</b> Servicios y paquetes.</figcaption></figure>
+    <figure><img src="img/05_permisos_google.jpg"><figcaption><b>Permisos de Google.</b> Solo enviar correos y crear eventos.</figcaption></figure>
+    <figure><img src="img/21_ajustes.jpg"><figcaption><b>Ajustes.</b> Cuenta, Google, integraciones y nube.</figcaption></figure>
+  </div>
+  <h3>Portal del cliente (F13)</h3>
+  <p class="peq">El portal real pide el código de un cliente y pasa por el CAPTCHA. Para estas capturas se abrió con los mismos datos de ejemplo que usan sus pruebas automáticas (cliente ficticio «Laura Restrepo»), sin conexión a la nube.</p>
+  <div class="capturas">
+    <figure><img src="img/22_portal_inicio.jpg"><figcaption><b>Portal · Inicio.</b> Próximo rodaje, lo que requiere respuesta y pagos.</figcaption></figure>
+    <figure><img src="img/23_portal_cotizacion.jpg"><figcaption><b>Portal · Cotización.</b> El cliente la acepta o pide cambios.</figcaption></figure>
+  </div>
+</section>
+<section class="pagina">
+  <div class="capturas">
+    <figure><img src="img/24_portal_rodaje.jpg"><figcaption><b>Portal · Rodaje.</b> Lugar, clima y pagos del trabajo.</figcaption></figure>
+    <figure><img src="img/25_portal_solicitar.jpg"><figcaption><b>Portal · Solicitar.</b> El cliente pide una cotización nueva.</figcaption></figure>
+    <figure><img src="img/26_portal_novedades.jpg"><figcaption><b>Portal · Novedades.</b> Avisos del realizador (envíos, rodajes, pagos).</figcaption></figure>
+  </div>
+</section>
+<section class="pagina">
+  <h3>5.2 Funcionalidades implementadas</h3>
+  <table>
+    <caption style="caption-side:top;text-align:left;font-size:9pt;margin-bottom:4px">17 funcionalidades: 16 completas y 1 parcial (F10).</caption>
+    <thead><tr><th style="width:5%">#</th><th style="width:40%">Funcionalidad</th><th style="width:13%">Estado</th><th>Qué hace y qué límite tiene</th></tr></thead>
+    <tr><td>F1</td><td>Clientes: alta, edición, búsqueda, borrado con validación</td><td class="estado ok">Completa</td><td>No deja borrar un cliente con cotizaciones o trabajos.</td></tr>
+    <tr><td>F2</td><td>Cotización a la carta con descuento e IVA 19 % opcional</td><td class="estado ok">Completa</td><td>Total en vivo, ítems personalizados.</td></tr>
+    <tr><td>F3</td><td>Catálogo de servicios y paquetes</td><td class="estado ok">Completa</td><td>Precios de ejemplo editables; PDF del catálogo.</td></tr>
+    <tr><td>F4</td><td>Estados de cotización, duplicar y editar</td><td class="estado ok">Completa</td><td>Borrador → Enviada → Aceptada / Rechazada.</td></tr>
+    <tr><td>F5</td><td>PDF de cotización y catálogo con la marca</td><td class="estado ok">Completa</td><td>Se imprime o comparte desde el teléfono.</td></tr>
+    <tr><td>F6</td><td>Envío por Gmail (correo con la marca + PDF) y WhatsApp</td><td class="estado ok">Completa</td><td>WhatsApp sin la API de pago no adjunta el PDF: se envía el mensaje y el PDF aparte.</td></tr>
+    <tr><td>F7</td><td>Agenda con detección de cruces + calendario mensual</td><td class="estado ok">Completa</td><td>Cruce si dos trabajos empiezan a menos de 4 h.</td></tr>
+    <tr><td>F8</td><td>Finanzas y pagos</td><td class="estado ok">Completa</td><td>Calculado desde cotizaciones y pagos registrados.</td></tr>
+    <tr><td>F9</td><td>Seguimiento de cotizaciones sin respuesta</td><td class="estado ok">Completa</td><td>Aviso en Inicio y mensaje de recordatorio.</td></tr>
+    <tr><td>F10</td><td>Datos en el teléfono + nube (Supabase)</td><td class="estado par">Parcial</td><td>Copia automática; sin internet funciona local, pero aún no reintenta solo al volver la conexión (roadmap).</td></tr>
+    <tr><td>F11</td><td>Mapa, búsqueda de lugares cercanos, clima real y plan B</td><td class="estado ok">Completa</td><td>Pronóstico real a 16 días; más allá se marca «Estimado».</td></tr>
+    <tr><td>F12</td><td>Cuenta propia + Google (Gmail y Calendar)</td><td class="estado ok">Completa</td><td>Google en modo de prueba: solo los usuarios autorizados conectan Gmail y Calendar (hasta 100).</td></tr>
+    <tr><td>F13</td><td>Portal del cliente con código de invitación</td><td class="estado ok">Completa</td><td>Aceptar, pedir cambios, solicitar, ver rodajes, pagos y novedades.</td></tr>
+    <tr><td>F14</td><td>Seguridad: CAPTCHA, límite de intentos del código, cambiar código</td><td class="estado ok">Completa</td><td>5 intentos fallidos cada 15 minutos por conexión y por usuario.</td></tr>
+    <tr><td>F15</td><td>Recuperación de contraseña por correo</td><td class="estado ok">Completa</td><td>Enlace válido 1 hora, una sola vez, abre la web.</td></tr>
+    <tr><td>F16</td><td>Calendario mensual</td><td class="estado ok">Completa</td><td>Salta al mes del próximo rodaje aunque esté lejos.</td></tr>
+    <tr><td>F17</td><td>Web del cliente (Netlify) y APK descargable</td><td class="estado ok">Completa</td><td>La web es el espacio del cliente; el realizador usa Android.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5.3 PLANEADO VS DESARROLLADO ============ -->
+<section class="pagina">
+  <h3 style="margin-top:0">5.3 Planeado vs. desarrollado</h3>
+  <table>
+    <thead><tr><th style="width:24%">Funcionalidad</th><th style="width:17%">Planeada en</th><th style="width:13%">Estado final</th><th>Por qué cambió</th></tr></thead>
+    <tr><td>Inicio de sesión con Google</td><td>Momento 1 y 2</td><td class="estado par">Cambió</td><td>Se reemplazó por una cuenta propia. Google en modo de prueba no dejaba entrar a otras personas. Google quedó como conexión opcional.</td></tr>
+    <tr><td>Cotización por horas × tarifa</td><td>Momento 1</td><td class="estado par">Cambió</td><td>Pasó a catálogo y paquetes («a la carta»), que es como vende el realizador.</td></tr>
+    <tr><td>Cotización en 3 pasos</td><td>Momento 2 (Figma)</td><td class="estado par">Cambió</td><td>Una sola pantalla con total en vivo: menos navegación.</td></tr>
+    <tr><td>Clientes, estados, envío, PDF</td><td>Momento 1 y 2</td><td class="estado ok">Completa</td><td>Se hizo como se planeó; el envío por Gmail ahora es real.</td></tr>
+    <tr><td>Agenda con cruces y evento</td><td>Momento 1 y 2</td><td class="estado ok">Completa</td><td>El evento se crea en Google Calendar real. Se agregó el calendario mensual.</td></tr>
+    <tr><td>Clima y plan B</td><td>Momento 2</td><td class="estado ok">Completa</td><td>Real con Open-Meteo (gratis, sin clave). Google Weather exigía facturación.</td></tr>
+    <tr><td>Mapa y lugares</td><td>Momento 2 (ubicación del rodaje)</td><td class="estado ok">Completa</td><td>OpenStreetMap en lugar de Google Maps, que exigía activar facturación. «Cómo llegar» abre Google Maps por enlace.</td></tr>
+    <tr><td>Pagos, finanzas y seguimiento</td><td>Momento 1 y 2</td><td class="estado ok">Completa</td><td>Sin cambios de fondo.</td></tr>
+    <tr><td>Acceso del cliente a la app</td><td>Momento 1 («para después» en el 2)</td><td class="estado ok">Completa</td><td>Se adelantó porque el integrador pedía una app para los clientes del negocio. Se resolvió con un código de invitación, sin cuenta.</td></tr>
+    <tr><td>Datos en la nube</td><td>No planeado</td><td class="estado ok">Agregada</td><td>Al reinstalar la app se perdían los datos. Supabase gratis resolvió eso y habilitó el portal.</td></tr>
+    <tr><td>Seguridad y recuperación de contraseña</td><td>No planeado</td><td class="estado ok">Agregada</td><td>Recomendación del docente: evitar registros automatizados y permitir recuperar el acceso.</td></tr>
+    <tr><td>Rol administrador</td><td>Momento 1</td><td class="estado no">No hecha</td><td>Con un solo realizador por cuenta no se necesitaba. Queda en el roadmap (equipos).</td></tr>
+    <tr><td>Uso sin conexión con cola de pendientes</td><td>Recomendación del docente</td><td class="estado par">Parcial</td><td>La app guarda primero en el teléfono y funciona sin internet, pero no reintenta sola la subida al volver la conexión. Es la primera tarea técnica del roadmap.</td></tr>
+    <tr><td>Versión iOS</td><td>Recomendación del docente</td><td class="estado no">No hecha</td><td>Compilar para iPhone exige un Mac y la cuenta de Apple (99 USD al año). Hoy, en iPhone funciona la web del cliente.</td></tr>
+    <tr><td>Facturación electrónica y pasarela de pagos</td><td>Momento 2 («para después»)</td><td class="estado no">No hecha</td><td>Requieren proveedor autorizado y trámites. Quedan en el roadmap.</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6. PRUEBAS ============ -->
+<section class="pagina compacto">
+  <h1>6. Pruebas y calidad</h1>
+  <p>Se usaron tres tipos de prueba. Las <b>automáticas</b> se repiten con un comando (<code>flutter test</code>), no necesitan internet y se corrieron por última vez el 05/12/2026. El <b>recorrido automático</b> toca cada elemento de 17 vistas: 15 de las 19 pantallas del realizador, el formulario de paquete y la pantalla de demostración. Las otras 4 pantallas (Crear cuenta, Recuperar contraseña, Calendario y Vista de PDF) necesitan la nube o un visor del teléfono y se probaron a mano (P02, P04, P17 y la captura de la sección 5). Las <b>manuales</b> se hicieron con cuentas y servicios reales, en el emulador Android, en el navegador y en un celular real.</p>
+  <table>
+    <thead><tr><th>Indicador</th><th>Resultado (05/12/2026)</th></tr></thead>
+    <tr><td>Análisis estático (<code>flutter analyze</code>)</td><td>Sin avisos</td></tr>
+    <tr><td>Pruebas automáticas</td><td>24 de 24 pasan</td></tr>
+    <tr><td>Recorrido automático clic por clic</td><td>188 elementos tocados, 0 errores, 0 desbordes (después de corregir E14)</td></tr>
+    <tr><td>Pruebas principales (tabla 6.1)</td><td>20: 20 pasan</td></tr>
+    <tr><td>Errores reales encontrados y corregidos durante el desarrollo</td><td>15 (tabla 6.2)</td></tr>
+  </table>
+  <p class="peq">Fechas: P09, P12, P13 y P15 se hicieron el 22/11/2026 con la versión 1.0.1. El código de envío por Gmail y de Calendar no cambió hasta la 1.0.5. La nube y el portal sí cambiaron (cuentas propias y CAPTCHA), y esas partes nuevas se probaron con las versiones 1.0.3 a 1.0.5 (P05, P06, P11, P16 y P18). Las pruebas automáticas de todas estas partes pasan con la 1.0.5.</p>
+  <h3>6.1 Pruebas principales</h3>
+  <table>
+    <thead><tr><th style="width:5%">ID</th><th style="width:11%">Área</th><th style="width:30%">Pasos</th><th style="width:22%">Resultado esperado</th><th style="width:20%">Obtenido</th><th style="width:12%">Estado</th></tr></thead>
+    <tr><td>P01</td><td>Navegación</td><td>Recorrido automático: tocar cada botón, fila y pestaña de las 17 vistas descritas arriba, siempre desde datos de ejemplo, a 390 × 844.</td><td>Ningún error ni desborde.</td><td>188 toques, 0 errores. Primero salió 1 desborde (E14), ya corregido.</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P02</td><td>Navegación</td><td>Inicio → «Ver calendario completo» → cambiar de mes → tocar un día con trabajo.</td><td>El mes abre y el día lista sus trabajos.</td><td>Igual (emulador).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P03</td><td>Navegación</td><td>Portal del cliente: abrir las 4 pestañas y los detalles con datos de ejemplo.</td><td>Sin desbordes ni errores.</td><td>Prueba automática OK.</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P04</td><td>Formularios</td><td>Crear cuenta con correo inválido o contraseña de menos de 6 caracteres.</td><td>Mensaje claro y no se envía.</td><td>Correo inválido: «Escribe un correo válido» (emulador, 05/12). Contraseña corta: validación en el código.</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P05</td><td>Formularios</td><td>Entrar con un correo que no existe (contra Supabase real).</td><td>Mensaje en español, sin detalles técnicos.</td><td>«Correo o contraseña incorrectos».</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P06</td><td>Formularios</td><td>Código de cliente inexistente, 6 veces seguidas.</td><td>Mensaje de código inválido; al quinto fallo, pausa de 15 min.</td><td>Mensajes correctos; al quinto fallo avisa que no quedan intentos (Supabase real, emulador).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P07</td><td>Formularios</td><td>Nueva cotización: 2 ítems, descuento 10 %, IVA 19 %.</td><td>200.000 − 10 % = 180.000; + IVA = 214.200.</td><td>214.200 (prueba automática).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P08</td><td>Almacenamiento</td><td>Crear datos, cerrar la app y volver a abrir.</td><td>Los datos siguen.</td><td>Igual.</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P09</td><td>Almacenamiento</td><td>Desinstalar → reinstalar → entrar → «Traerlos a este teléfono».</td><td>Vuelven todos los datos desde la nube.</td><td>Igual (22/11/2026).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P10</td><td>Almacenamiento</td><td>Usuario nuevo; cargar ejemplos; borrar todo.</td><td>Empieza vacío, conserva su configuración, se puede vaciar.</td><td>Prueba automática OK.</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P11</td><td>Almacenamiento</td><td>Entra otra cuenta en el mismo teléfono.</td><td>Se vacían los datos locales sin tocar la nube de la cuenta anterior.</td><td>Prueba automática OK.</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P12</td><td>Crítica</td><td>Enviar cotización por Gmail con cuenta real.</td><td>Correo con la marca y PDF adjunto en la bandeja del cliente.</td><td>Recibido (22/11/2026).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P13</td><td>Crítica</td><td>Agendar un trabajo con Google conectado.</td><td>Evento visible en Google Calendar.</td><td>Visible (22/11/2026).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P14</td><td>Crítica</td><td>Dos trabajos el mismo día a menos de 4 h.</td><td>Aviso «Cruce de agenda» en terracota.</td><td>Igual.</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P15</td><td>Crítica</td><td>Cliente acepta una cotización enviada desde la web.</td><td>Pasa a «Aceptada» en la app del realizador.</td><td>Igual (22/11/2026).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P16</td><td>Crítica</td><td>Entrar sin CAPTCHA (petición directa a Supabase) y con CAPTCHA (navegador real).</td><td>Sin token: rechazado. Con token: entra.</td><td>Sin token: «captcha_failed». Con token: el cliente entra desde Chrome y se crea una cuenta desde un celular real.</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P17</td><td>Crítica</td><td>Abrir la web con un enlace de recuperación vencido o falso.</td><td>Página «Este enlace ya no sirve».</td><td>Igual (web en vivo).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P18</td><td>Crítica</td><td>Instalar la APK en un celular real y crear una cuenta nueva.</td><td>Instala y la cuenta queda lista.</td><td>Igual (otro dispositivo).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P19</td><td>Crítica</td><td>Recibir el correo de recuperación y crear la contraseña nueva.</td><td>Llega el correo, la web guarda la contraseña y la app entra con ella.</td><td>Llegó el correo de Claqueta; la web guardó la contraseña y la app entró con ella (05/12/2026, cuenta real).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P20</td><td>Crítica</td><td>Con Google conectado, reprogramar un trabajo y luego cancelarlo.</td><td>El evento cambia de fecha en Google Calendar y desaparece al cancelar.</td><td>Igual (05/12/2026, cuenta real).</td><td class="estado ok">Pasa</td></tr>
+  </table>
+</section>
+
+<section class="pagina">
+  <h3>6.2 Errores detectados y correcciones</h3>
+  <table>
+    <thead><tr><th style="width:5%">ID</th><th style="width:11%">Área</th><th style="width:34%">Error detectado</th><th style="width:38%">Corrección aplicada</th><th style="width:12%">Estado</th></tr></thead>
+    <tr><td>E1</td><td>Proyecto</td><td>Copias sueltas de pantallas y una carpeta del proyecto duplicada dentro del repositorio.</td><td>Se eliminaron. El análisis quedó sin avisos.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E2</td><td>Funciones</td><td>Al agregar el mapa, el código no compilaba: dos librerías definían la misma clase <code>Path</code>.</td><td>Se importó solo la clase necesaria (<code>LatLng</code>).</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E3</td><td>Formularios</td><td>Las sugerencias de lugares lanzaban un error de dibujo al tocarlas.</td><td>Se envolvieron en una superficie de Material transparente.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E4</td><td>Funciones</td><td>La ubicación salía en California (emulador) y los lugares salían lejos.</td><td>Ubicación aproximada con verificación de que esté en Colombia; si no, se pide la ciudad.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E5</td><td>Funciones</td><td>Los lugares aparecían como «Perímetro Urbano Medellín».</td><td>Limpieza del nombre antes de mostrarlo.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E6</td><td>Seguridad</td><td>La web pública mostraba el correo del autor, decía «modo de prueba» y traía datos precargados.</td><td>La web quedó solo para clientes, los usuarios nuevos empiezan vacíos y la demostración usa una cuenta ficticia.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E7</td><td>Acceso</td><td>Otra persona no podía entrar: Google en modo de prueba solo deja pasar a los usuarios autorizados.</td><td>Cuentas propias con correo y contraseña; Google pasó a Ajustes como opcional.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E8</td><td>Almacenamiento</td><td>Si entraba otra cuenta en el mismo teléfono, sus datos podían subirse a la cuenta equivocada.</td><td>La app recuerda el dueño de los datos locales y los vacía antes de sincronizar (prueba P11).</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E9</td><td>Navegación</td><td>Al abrir la app aparecía sola la ventana de Google y, al cerrarla, el aviso «Inicio de sesión cancelado».</td><td>La sesión de Google solo se recupera si ya se había conectado antes.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E10</td><td>Compilación</td><td>Al agregar el CAPTCHA, la APK de Android dejó de compilar (componente de navegador incompatible) y el emulador seguía con la versión anterior.</td><td>Se fijó la versión compatible del componente y se verificó que la APK instalada fuera la nueva.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E11</td><td>Seguridad</td><td>El CAPTCHA fallaba en el navegador de pruebas automatizado (error 600010).</td><td>Antes de activarlo se probó en un navegador real: funcionó. El fallo era el bloqueo esperado a navegadores automatizados.</td><td class="estado ok">Verificado</td></tr>
+    <tr><td>E12</td><td>Formularios</td><td>Mensaje confuso al agotar los intentos: «Te quedan 0 intentos».</td><td>Ahora dice que hay que esperar 15 minutos.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E13</td><td>Publicación</td><td>La web en Netlify no compilaba: faltaban las variables de la nube y una clave estaba mal pegada.</td><td>Se configuraron las variables y se volvió a publicar.</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E14</td><td>Navegación</td><td>El recorrido automático detectó un desborde de 2,5 px en el selector Realizador / Cliente con letra grande.</td><td>El texto se adapta y se recorta con «…» si no cabe (el recorrido quedó en 0 desbordes).</td><td class="estado ok">Corregido</td></tr>
+    <tr><td>E15</td><td>Seguridad</td><td>Con el flujo de seguridad por defecto, el enlace de recuperación solo serviría en el mismo navegador que lo pidió.</td><td>Se usó el flujo que lleva la sesión temporal dentro del enlace, para abrirlo en cualquier dispositivo.</td><td class="estado ok">Corregido</td></tr>
+  </table>
+  <h3>6.3 Pendiente de verificar (dicho sin esconderlo)</h3>
+  <ul>
+    <li>Que «Pedir cambios» y las novedades al agendar o pagar lleguen de punta a punta entre el cliente y el realizador.</li>
+  </ul>
+</section>
+
+<!-- ============ 7. ROADMAP ============ -->
+<section class="pagina">
+  <h1>7. Futuras etapas: backlog priorizado</h1>
+  <p><b>Criterio de priorización.</b> Cada tarea se calificó con tres preguntas: ¿cuánto ayuda al realizador o al cliente (impacto)?, ¿cuánto trabajo cuesta (esfuerzo)? y ¿qué tan probable es que falle o dependa de terceros (riesgo)? Van primero las de alto impacto con bajo esfuerzo y riesgo, y las que validan si el producto sirve.</p>
+  <p class="peq">Impacto: cuánto mejora el trabajo del realizador o del cliente. Riesgo: probabilidad de que falle o dependa de terceros (costos, revisiones, trámites). Esfuerzo: S = 1–3 días · M = 1–2 semanas · L = más de 2 semanas. Regla: prioridad alta = impacto alto o medio con riesgo controlable y sin bloquear a otras tareas; las de riesgo alto que dependen de terceros se tramitan en paralelo.</p>
+  <table>
+    <thead><tr><th style="width:3%">#</th><th style="width:18%">Tarea</th><th style="width:31%">Justificación</th><th style="width:7%">Impacto</th><th style="width:7%">Esfuerzo</th><th style="width:7%">Riesgo</th><th style="width:8%">Prioridad</th><th>Depende de</th></tr></thead>
+    <tr><td>1</td><td>Validar con 3–4 realizadores reales</td><td>El problema sigue sin validar desde el Momento 1. Antes de crecer hay que confirmar que resuelve un dolor real y medir cuánto tiempo ahorra.</td><td>Alto</td><td>S</td><td>Bajo</td><td class="estado no">Alta</td><td>Contactos del autor</td></tr>
+    <tr><td>2</td><td>Uso sin conexión con cola de pendientes</td><td>El realizador trabaja en locaciones sin señal. Hoy guarda en el teléfono, pero no reintenta solo la subida ni los envíos. Fue una recomendación del docente.</td><td>Alto</td><td>M</td><td>Medio</td><td class="estado no">Alta</td><td>Detección de conexión</td></tr>
+    <tr><td>3</td><td>Cerrar las verificaciones pendientes (6.3)</td><td>Son flujos ya programados. Verificarlos da confianza con poco esfuerzo.</td><td>Medio</td><td>S</td><td>Bajo</td><td class="estado no">Alta</td><td>—</td></tr>
+    <tr><td>4</td><td>Verificación de la app de Google</td><td>Sin verificación, Gmail y Calendar solo funcionan para 100 usuarios autorizados. Es indispensable para abrirla al público.</td><td>Alto</td><td>M</td><td>Alto</td><td class="estado no">Alta</td><td>Revisión de Google, política de privacidad, dominio</td></tr>
+    <tr><td>5</td><td>Publicación en Google Play</td><td>Hoy la APK se instala a mano. Play da actualizaciones automáticas y confianza.</td><td>Medio</td><td>M</td><td>Medio</td><td class="estado par">Media</td><td>Cuenta de desarrollador (25 USD), firma propia, tarea 4</td></tr>
+    <tr><td>6</td><td>Notificaciones: rodaje de mañana, seguimiento, respuesta del cliente</td><td>Hoy los avisos solo se ven al abrir la app. Las notificaciones evitan olvidos, que es justo el problema.</td><td>Medio</td><td>M</td><td>Bajo</td><td class="estado par">Media</td><td>Servicio de notificaciones</td></tr>
+    <tr><td>7</td><td>iOS: primero la web del realizador instalable (PWA), luego la app nativa</td><td>Muchos clientes y realizadores usan iPhone. La PWA llega sin costo; la nativa necesita un Mac y la cuenta de Apple.</td><td>Medio</td><td>M / L</td><td>Medio</td><td class="estado par">Media</td><td>Mac y Apple Developer (99 USD al año) para la nativa</td></tr>
+    <tr><td>8</td><td>Pagos en línea (pasarela colombiana)</td><td>Cobrar el anticipo desde el portal cierra el ciclo sin salir de la app.</td><td>Alto</td><td>L</td><td>Alto</td><td class="estado par">Media</td><td>Proveedor de pagos, requisitos legales</td></tr>
+    <tr><td>9</td><td>Adjuntar el PDF por WhatsApp</td><td>Es el canal más usado en Colombia. Hoy el PDF va aparte.</td><td>Medio</td><td>M</td><td>Medio</td><td class="estado pend">Baja</td><td>API de WhatsApp Business (de pago)</td></tr>
+    <tr><td>10</td><td>Facturación electrónica</td><td>Obligatoria para muchos realizadores formalizados.</td><td>Medio</td><td>L</td><td>Alto</td><td class="estado pend">Baja</td><td>Proveedor autorizado por la DIAN</td></tr>
+    <tr><td>11</td><td>Equipos y rol administrador</td><td>Para productoras con varios realizadores (planeado en el Momento 1).</td><td>Bajo</td><td>L</td><td>Medio</td><td class="estado pend">Baja</td><td>Rediseño de permisos en la base de datos</td></tr>
+    <tr><td>12</td><td>Modo claro y reportes exportables</td><td>El modo claro ya tiene variables en Figma. Los reportes sirven para la contabilidad.</td><td>Bajo</td><td>S</td><td>Bajo</td><td class="estado pend">Baja</td><td>—</td></tr>
+  </table>
+  <div class="nota"><b>Primera iteración propuesta (2 semanas):</b> tareas 1, 2 y 3. Validan el producto y resuelven la recomendación del docente sin depender de terceros. Las tareas 4 y 5 se tramitan en paralelo porque dependen de revisiones externas.</div>
+</section>
+
+<!-- ============ 8. ENLACES ============ -->
+<section class="pagina">
+  <h1>8. Enlaces y documentación</h1>
+  <table>
+    <tr><td class="k">Repositorio</td><td><a href="https://github.com/El-Axel/claqueta_app">https://github.com/El-Axel/claqueta_app</a></td></tr>
+    <tr><td class="k">APK (última versión)</td><td><a href="https://github.com/El-Axel/claqueta_app/releases/latest">https://github.com/El-Axel/claqueta_app/releases/latest</a></td></tr>
+    <tr><td class="k">Web del cliente</td><td><a href="https://claqueta-alexpino.netlify.app">https://claqueta-alexpino.netlify.app</a></td></tr>
+    <tr><td class="k">Prototipo en Figma</td><td><a href="https://www.figma.com/design/o8J5PhOzm38LSu7zS7uSqe/App-Claqueta?node-id=1-82">https://www.figma.com/design/o8J5PhOzm38LSu7zS7uSqe/App-Claqueta?node-id=1-82</a></td></tr>
+    <tr><td class="k">Documentación técnica (en el repositorio)</td><td><code>README.md</code> · <code>docs/ARQUITECTURA.md</code> · <code>docs/DESIGN_SYSTEM.md</code> · <code>docs/INVENTARIO_FUNCIONALIDADES.md</code> · <code>docs/PRUEBAS.md</code> · <code>docs/PRUEBA_CLICS.md</code> · <code>docs/CUENTAS.md</code> · <code>docs/SEGURIDAD.md</code> · <code>docs/SUPABASE_SETUP.md</code> · <code>docs/GOOGLE_CLOUD_SETUP.md</code> · <code>docs/NETLIFY.md</code></td></tr>
+  </table>
+  <h3>Tecnologías</h3>
+  <table>
+    <tr><td class="k">App</td><td>Flutter / Dart (Android y web), estado con <code>ChangeNotifier</code> sin librerías externas.</td></tr>
+    <tr><td class="k">Nube y cuentas</td><td>Supabase (PostgreSQL con seguridad por fila, Auth con contraseñas cifradas, CAPTCHA Cloudflare Turnstile).</td></tr>
+    <tr><td class="k">Servicios</td><td>Gmail API (solo enviar), Google Calendar API (solo eventos), OpenStreetMap / Nominatim, Open-Meteo.</td></tr>
+    <tr><td class="k">Publicación</td><td>GitHub Releases (APK) y Netlify (web).</td></tr>
+  </table>
+  <p class="peq">Todos los servicios se usan en su plan gratuito. Las claves privadas no están en el repositorio ni en la app: la app solo lleva claves públicas, y los datos los protege la seguridad por fila de la base de datos.</p>
+</section>
+
+</body>
+</html>
