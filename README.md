@@ -45,7 +45,8 @@ y tiene este formato (pon tus valores; aquí van vacíos a propósito):
 {
   "GOOGLE_WEB_CLIENT_ID": "",
   "SUPABASE_URL": "",
-  "SUPABASE_ANON_KEY": ""
+  "SUPABASE_ANON_KEY": "",
+  "TURNSTILE_SITE_KEY": ""
 }
 ```
 
@@ -54,6 +55,7 @@ y tiene este formato (pon tus valores; aquí van vacíos a propósito):
 | `GOOGLE_WEB_CLIENT_ID` | ID de cliente OAuth "web" de Google (público; **no** se usa Client Secret) | [docs/GOOGLE_CLOUD_SETUP.md](docs/GOOGLE_CLOUD_SETUP.md) |
 | `SUPABASE_URL` | Dirección del proyecto de Supabase | [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) |
 | `SUPABASE_ANON_KEY` | Clave pública *anon/publishable* (la protege RLS). **Nunca** la `service_role` | [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md) |
+| `TURNSTILE_SITE_KEY` | Clave pública del CAPTCHA (Cloudflare Turnstile). La secreta va solo en Supabase | [docs/SEGURIDAD.md](docs/SEGURIDAD.md) |
 
 Qué pasa si falta alguna clave:
 
@@ -61,6 +63,7 @@ Qué pasa si falta alguna clave:
   se ven los pasos pero no se envía correo ni se crea el evento, y la pantalla lo dice.
 - Sin las claves de Supabase: no hay nube ni portal del cliente; la app funciona solo en el
   teléfono.
+- Sin `TURNSTILE_SITE_KEY`: la app no envía CAPTCHA; si el CAPTCHA está activo en Supabase, no podrá iniciar sesión.
 - Mapa y clima no necesitan clave.
 
 ### APK de release firmada
