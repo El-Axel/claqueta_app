@@ -287,6 +287,7 @@
     <tr><td>Análisis estático (<code>flutter analyze</code>)</td><td>Sin avisos</td></tr>
     <tr><td>Pruebas automáticas</td><td>24 de 24 pasan</td></tr>
     <tr><td>Recorrido automático clic por clic</td><td>188 elementos tocados, 0 errores, 0 desbordes (después de corregir E14)</td></tr>
+    <tr><td>Pruebas principales (tabla 6.1)</td><td>20: 20 pasan</td></tr>
     <tr><td>Errores reales encontrados y corregidos durante el desarrollo</td><td>15 (tabla 6.2)</td></tr>
   </table>
   <h3>6.1 Pruebas principales</h3>
@@ -310,7 +311,8 @@
     <tr><td>P16</td><td>Crítica</td><td>Entrar sin CAPTCHA (petición directa a Supabase) y con CAPTCHA (navegador real).</td><td>Sin token: rechazado. Con token: entra.</td><td>Sin token: «captcha_failed». Con token: el cliente entra desde Chrome y se crea una cuenta desde un celular real.</td><td class="estado ok">Pasa</td></tr>
     <tr><td>P17</td><td>Crítica</td><td>Abrir la web con un enlace de recuperación vencido o falso.</td><td>Página «Este enlace ya no sirve».</td><td>Igual (web en vivo).</td><td class="estado ok">Pasa</td></tr>
     <tr><td>P18</td><td>Crítica</td><td>Instalar la APK en un celular real y crear una cuenta nueva.</td><td>Instala y la cuenta queda lista.</td><td>Igual (otro dispositivo).</td><td class="estado ok">Pasa</td></tr>
-    <tr><td>P19</td><td>Crítica</td><td>Recibir el correo de recuperación y crear la contraseña nueva.</td><td>Llega el correo, la web guarda la contraseña y la app entra con ella.</td><td>Configurado (SMTP y URL); falta la prueba con el correo real.</td><td class="estado pend">Por confirmar</td></tr>
+    <tr><td>P19</td><td>Crítica</td><td>Recibir el correo de recuperación y crear la contraseña nueva.</td><td>Llega el correo, la web guarda la contraseña y la app entra con ella.</td><td>Llegó el correo de Claqueta; la web guardó la contraseña y la app entró con ella (05/12/2026, cuenta real).</td><td class="estado ok">Pasa</td></tr>
+    <tr><td>P20</td><td>Crítica</td><td>Con Google conectado, reprogramar un trabajo y luego cancelarlo.</td><td>El evento cambia de fecha en Google Calendar y desaparece al cancelar.</td><td>Igual (05/12/2026, cuenta real).</td><td class="estado ok">Pasa</td></tr>
   </table>
 </section>
 
@@ -337,9 +339,7 @@
   </table>
   <h3>6.3 Pendiente de verificar (dicho sin esconderlo)</h3>
   <ul>
-    <li>Que Google Calendar actualice el evento al reprogramar y lo borre al cancelar: el código existe, pero falta verlo en el calendario.</li>
     <li>Que «Pedir cambios» y las novedades al agendar o pagar lleguen de punta a punta entre el cliente y el realizador.</li>
-    <li>La prueba P19 con un correo real.</li>
   </ul>
 </section>
 
