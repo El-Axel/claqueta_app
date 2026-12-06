@@ -13,7 +13,7 @@ foreach ($a in $acciones) {
     'text'  { & $adb shell input text $p[1] }
     'sleep' { Start-Sleep -Seconds ([double]$p[1]) }
     'swipe' { $v = $p[1] -split ' '; & $adb shell input swipe $v[0] $v[1] $v[2] $v[3] 400 }
-    'open'  { & $adb shell monkey -p com.example.claqueta -c android.intent.category.LAUNCHER 1 | Out-Null }
+    'open'  { & $adb shell monkey -p co.alexpino.claqueta -c android.intent.category.LAUNCHER 1 | Out-Null }
   }
   Start-Sleep -Milliseconds 700
 }
