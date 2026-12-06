@@ -279,7 +279,7 @@
 </section>
 
 <!-- ============ 6. PRUEBAS ============ -->
-<section class="pagina">
+<section class="pagina compacto">
   <h1>6. Pruebas y calidad</h1>
   <p>Se usaron tres tipos de prueba. Las <b>automáticas</b> se repiten con un comando (<code>flutter test</code>), no necesitan internet y se corrieron por última vez el 05/12/2026. El <b>recorrido automático</b> toca cada elemento de 17 vistas: 15 de las 19 pantallas del realizador, el formulario de paquete y la pantalla de demostración. Las otras 4 pantallas (Crear cuenta, Recuperar contraseña, Calendario y Vista de PDF) necesitan la nube o un visor del teléfono y se probaron a mano (P02, P04, P17 y la captura de la sección 5). Las <b>manuales</b> se hicieron con cuentas y servicios reales, en el emulador Android, en el navegador y en un celular real.</p>
   <table>
@@ -290,6 +290,7 @@
     <tr><td>Pruebas principales (tabla 6.1)</td><td>20: 20 pasan</td></tr>
     <tr><td>Errores reales encontrados y corregidos durante el desarrollo</td><td>15 (tabla 6.2)</td></tr>
   </table>
+  <p class="peq">Fechas: P09, P12, P13 y P15 se hicieron el 22/11/2026 con la versión 1.0.1. El código de envío por Gmail y de Calendar no cambió hasta la 1.0.5. La nube y el portal sí cambiaron (cuentas propias y CAPTCHA), y esas partes nuevas se probaron con las versiones 1.0.3 a 1.0.5 (P05, P06, P11, P16 y P18). Las pruebas automáticas de todas estas partes pasan con la 1.0.5.</p>
   <h3>6.1 Pruebas principales</h3>
   <table>
     <thead><tr><th style="width:5%">ID</th><th style="width:11%">Área</th><th style="width:30%">Pasos</th><th style="width:22%">Resultado esperado</th><th style="width:20%">Obtenido</th><th style="width:12%">Estado</th></tr></thead>
@@ -317,7 +318,6 @@
 </section>
 
 <section class="pagina">
-  <p class="peq" style="margin-top:-4px">Fechas: P09, P12, P13 y P15 se hicieron el 22/11/2026 con la versión 1.0.1. El código de envío por Gmail y de Calendar no cambió hasta la 1.0.5. La nube y el portal sí cambiaron (cuentas propias y CAPTCHA), y esas partes nuevas se probaron con las versiones 1.0.3 a 1.0.5 (P05, P06, P11, P16 y P18). Las pruebas automáticas de todas estas partes pasan con la 1.0.5.</p>
   <h3>6.2 Errores detectados y correcciones</h3>
   <table>
     <thead><tr><th style="width:5%">ID</th><th style="width:11%">Área</th><th style="width:34%">Error detectado</th><th style="width:38%">Corrección aplicada</th><th style="width:12%">Estado</th></tr></thead>
