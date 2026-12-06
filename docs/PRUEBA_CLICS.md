@@ -1,6 +1,6 @@
 # Prueba clic por clic — Claqueta
 
-Generado por `test/recorrido_clics_test.dart` el 2026-11-29 10:20.
+Generado por `test/recorrido_clics_test.dart` el 2026-12-05 21:59.
 
 Cada fila es un toque hecho por la prueba automática, empezando siempre desde los datos de ejemplo. «⚠ sin cambio visible» significa que el toque no cambió de pantalla ni de contenido: hay que revisarlo a mano (puede ser un campo de texto o un botón que no hace nada).
 
@@ -10,7 +10,7 @@ Cada fila es un toque hecho por la prueba automática, empezando siempre desde l
 |---|---|---|---|
 | Entrada | 3 | 0 | 2 |
 | Conectar con Google | 2 | 0 | 0 |
-| Inicio | 24 | 0 | 1 |
+| Inicio | 25 | 0 | 1 |
 | Cotizar | 16 | 0 | 2 |
 | Agenda | 18 | 0 | 2 |
 | Finanzas | 10 | 0 | 1 |
@@ -20,16 +20,16 @@ Cada fila es un toque hecho por la prueba automática, empezando siempre desde l
 | Envío | 7 | 0 | 5 |
 | Catálogo y paquetes | 12 | 0 | 1 |
 | Formulario de paquete | 12 | 0 | 0 |
-| Agendar trabajo | 12 | 0 | 0 |
+| Agendar trabajo | 9 | 0 | 0 |
 | Detalle de trabajo | 5 | 0 | 3 |
 | Detalle de cliente | 11 | 0 | 4 |
 | Formulario de cliente | 6 | 0 | 0 |
 | Ajustes | 20 | 0 | 2 |
-| **Total** | **190** | **0** | **24** |
+| **Total** | **188** | **0** | **24** |
 
 ## Desbordes a 390 × 844 (fuente de prueba: confirmar en emulador)
 
-- Entrada: A RenderFlex overflowed by 2.5 pixels on the right.
+Ninguno.
 
 ## Detalle por pantalla
 
@@ -48,34 +48,35 @@ Cada fila es un toque hecho por la prueba automática, empezando siempre desde l
 | 1 | C · Cuenta de demostración · demo@claqueta.app | cambia en la misma pantalla |
 | 2 | U · Usar otra cuenta · Disponible con Google configurado | → Conectar con Google + aviso (snackbar) |
 
-### Inicio (24 elementos tocables)
+### Inicio (25 elementos tocables)
 
 | # | Elemento | Resultado |
 |---|---|---|
 | 1 | A | → Ajustes |
-| 2 | Lun · 23 | → ? |
-| 3 | Mar · 24 | → ? |
-| 4 | Mié · 25 | → ? |
-| 5 | Jue · 26 | → ? |
-| 6 | Vie · 27 | → ? |
-| 7 | Sáb · 28 | → ? |
-| 8 | Dom · 29 | → ? |
+| 2 | Lun · 30 | → ? |
+| 3 | Mar · 1 | → ? |
+| 4 | Mié · 2 | → ? |
+| 5 | Jue · 3 | → ? |
+| 6 | Vie · 4 | → ? |
+| 7 | Sáb · 5 | → ? |
+| 8 | Dom · 6 | → ? |
 | 9 | Ver calendario completo | → ? |
 | 10 | PRÓXIMO RODAJE · En 2 días · Entrevista corporativa | → Detalle de trabajo |
 | 11 | Cotizar | → Nueva cotización |
 | 12 | Agendar | → Agendar trabajo |
 | 13 | Catálogo | → Catálogo |
 | 14 | Clientes | → Pestaña Clientes |
-| 15 | PROGRESO DE COBRO · nov 2026 · $2.1M | → Pestaña Finanzas |
+| 15 | PROGRESO DE COBRO · dic 2026 · $2.1M | → Pestaña Finanzas |
 | 16 | COT-0038 (Lumen Films) lleva 6 días sin respuesta. Toca para enviar... | → Detalle de cotización |
-| 17 | Ver todo | → Pestaña Cotizar |
-| 18 | C · COT-0042 · Café Origen S.A.S. · Comercial 30" | → Detalle de cotización |
-| 19 | C · COT-0038 · Lumen Films · Reel para redes | → Detalle de cotización |
-| 20 | Inicio | ⚠ sin cambio visible |
-| 21 | icono 0xefae | → Pestaña Cotizar |
-| 22 | icono 0xf051f | → Pestaña Agenda |
-| 23 | icono 0xeebc | → Pestaña Finanzas |
-| 24 | icono 0xe488 | → Pestaña Clientes |
+| 17 | Lluvia 80% el Lun 7 dic para "Entrevista corporativa". Mira el plan B. | → Detalle de trabajo |
+| 18 | Ver todo | → Pestaña Cotizar |
+| 19 | C · COT-0042 · Café Origen S.A.S. · Comercial 30" | → Detalle de cotización |
+| 20 | C · COT-0038 · Lumen Films · Reel para redes | → Detalle de cotización |
+| 21 | Inicio | ⚠ sin cambio visible |
+| 22 | icono 0xefae | → Pestaña Cotizar |
+| 23 | icono 0xf051f | → Pestaña Agenda |
+| 24 | icono 0xeebc | → Pestaña Finanzas |
+| 25 | icono 0xe488 | → Pestaña Clientes |
 
 ### Cotizar (16 elementos tocables)
 
@@ -105,15 +106,15 @@ Cada fila es un toque hecho por la prueba automática, empezando siempre desde l
 | 1 | icono 0xf051f | → ? |
 | 2 | icono 0xe15e | cambia en la misma pantalla |
 | 3 | icono 0xe15f | cambia en la misma pantalla |
-| 4 | L · 23 | cambia en la misma pantalla |
-| 5 | M · 24 | cambia en la misma pantalla |
-| 6 | M · 25 | cambia en la misma pantalla |
-| 7 | J · 26 | cambia en la misma pantalla |
-| 8 | V · 27 | cambia en la misma pantalla |
-| 9 | S · 28 | cambia en la misma pantalla |
-| 10 | D · 29 | ⚠ sin cambio visible |
-| 11 | E · Entrevista corporativa · Mar 1 dic · 2:00 pm · Parque Lleras | → Detalle de trabajo |
-| 12 | V · Videoclip · Vie 4 dic · 9:00 am · Parque de Envigado | → Detalle de trabajo |
+| 4 | L · 30 | cambia en la misma pantalla |
+| 5 | M · 1 | cambia en la misma pantalla |
+| 6 | M · 2 | cambia en la misma pantalla |
+| 7 | J · 3 | cambia en la misma pantalla |
+| 8 | V · 4 | cambia en la misma pantalla |
+| 9 | S · 5 | ⚠ sin cambio visible |
+| 10 | D · 6 | cambia en la misma pantalla |
+| 11 | E · Entrevista corporativa · Lun 7 dic · 2:00 pm · Parque Lleras | → Detalle de trabajo |
+| 12 | V · Videoclip · Jue 10 dic · 9:00 am · Parque de Envigado | → Detalle de trabajo |
 | 13 | Agendar trabajo | → Agendar trabajo |
 | 14 | icono 0xf107 | → Pestaña Inicio |
 | 15 | icono 0xefae | → Pestaña Cotizar |
@@ -125,8 +126,8 @@ Cada fila es un toque hecho por la prueba automática, empezando siempre desde l
 
 | # | Elemento | Resultado |
 |---|---|---|
-| 1 | E · Entrevista corporativa · Estudio Marea · Mar 1 dic | → Detalle de trabajo |
-| 2 | V · Videoclip · Lumen Films · Vie 4 dic | → Detalle de trabajo |
+| 1 | E · Entrevista corporativa · Estudio Marea · Lun 7 dic | → Detalle de trabajo |
+| 2 | V · Videoclip · Lumen Films · Jue 10 dic | → Detalle de trabajo |
 | 3 | E · Estudio Marea · Cotizaciones aceptadas | → Detalle de cliente |
 | 4 | L · Lumen Films · Cotizaciones aceptadas | → Detalle de cliente |
 | 5 | C · Café Origen S.A.S. · Cotizaciones aceptadas | → Detalle de cliente |
@@ -229,22 +230,19 @@ Cada fila es un toque hecho por la prueba automática, empezando siempre desde l
 | 11 | icono 0xe047 | cambia en la misma pantalla |
 | 12 | Guardar paquete | → Formulario de paquete + aviso (snackbar) |
 
-### Agendar trabajo (12 elementos tocables)
+### Agendar trabajo (9 elementos tocables)
 
 | # | Elemento | Resultado |
 |---|---|---|
 | 1 | Vincular una cotización · Cotización aceptada (opcional) | → Agendar trabajo + hoja inferior |
 | 2 | [campo de texto] | cambia en la misma pantalla |
 | 3 | Elegir cliente · Cliente | → Agendar trabajo + hoja inferior |
-| 4 | Lun 30 nov · Fecha | → Agendar trabajo + diálogo + selector de fecha |
+| 4 | Dom 6 dic · Fecha | → Agendar trabajo + diálogo + selector de fecha |
 | 5 | 8:00 am · Hora | → Agendar trabajo + diálogo + selector de hora |
 | 6 | [campo de texto] | cambia en la misma pantalla |
-| 7 | Mar 1 dic · 24° Parcialmente nublado | cambia en la misma pantalla |
-| 8 | Mié 2 dic · 27° Soleado | cambia en la misma pantalla |
-| 9 | Jue 3 dic · 26° Soleado | cambia en la misma pantalla |
-| 10 | [interruptor] | cambia en la misma pantalla |
-| 11 | Crear evento en Calendar | → Agendar trabajo + aviso (snackbar) |
-| 12 | Cancelar | → ? |
+| 7 | [interruptor] | cambia en la misma pantalla |
+| 8 | Crear evento en Calendar | → Agendar trabajo + aviso (snackbar) |
+| 9 | Cancelar | → ? |
 
 ### Detalle de trabajo (5 elementos tocables)
 
@@ -268,7 +266,7 @@ Cada fila es un toque hecho por la prueba automática, empezando siempre desde l
 | 6 | Cambiar código | → Detalle de cliente + diálogo |
 | 7 | C · COT-0042 · Café Origen S.A.S. · Comercial 30" | → Detalle de cotización |
 | 8 | C · COT-0037 · Café Origen S.A.S. · Fotografía de producto | → Detalle de cotización |
-| 9 | F · Fotografía de producto · Vie 16 oct · 10:00 am · Jardín Botánico | → Detalle de trabajo |
+| 9 | F · Fotografía de producto · Jue 22 oct · 10:00 am · Jardín Botánico | → Detalle de trabajo |
 | 10 | Nueva cotización | → Nueva cotización |
 | 11 | Eliminar cliente | → Detalle de cliente + diálogo |
 

@@ -329,11 +329,17 @@ class _SelectorRol extends StatelessWidget {
                   children: [
                     Icon(icono, size: 18, color: activa ? Paleta.suelo : Paleta.tinta.withAlpha(170)),
                     const SizedBox(width: 8),
-                    Text(texto,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: activa ? Paleta.suelo : Paleta.tinta.withAlpha(170),
-                        )),
+                    // Flexible: con letra grande del sistema (accesibilidad) el
+                    // texto se recorta con "…" en vez de desbordar la píldora.
+                    Flexible(
+                      child: Text(texto,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w700,
+                            color: activa ? Paleta.suelo : Paleta.tinta.withAlpha(170),
+                          )),
+                    ),
                   ],
                 ),
               ),
